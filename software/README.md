@@ -133,22 +133,14 @@ Currently the RL Agent has a Deep Q-Network that stores decisions and results in
 
 Currently it does not send out USB commands, and learning is iffy to prove. Decisions are made on a frame-by-frame basis, so this may be hindering learning as it is difficult to connect individual actions like "left" to long-term rewards.
 
-### Test 4: Testing for Holes and Height
-This unit test tests the features() function, making sure that that the holes in the board are counted for and the height of the stack is correct.
-    Test code can be found [here](../tests/test_features.py)
+### Test 4: test_afterstate
+Tests the reinforcement-learning components of the project. This includes reward calculations, epsilon-greedy exploration behavior, neural network output, value calculations, and saving/loading learner checkpoints.
 
-### Test 5: Testing Controller Commands
-This unit test is for the follow_controller() function and makes sure that all commands are counted for. If a command is missed it counts it and times out
-    Test code can be found [here](../tests/test_follow_controller)
+### Test 5: test_controller_mode
+Tests controller input and Arduino communication logic without requiring physical hardware. It verifies controller button/axis mappings, action generation, serial command transmission, serial logging, and handling of missing controllers using mocked hardware.
 
-### Test 6: Testing Piece Recognization
-This unit test is for the normalize() function, it turns cells into a position-independent representation of the shape. It is used to identify pieces and their orientations.
-    Test code can be found [here](../tests/test_normalize.py)
+### Test 6: test_main
+Tests basic application and display behavior. This includes verifying that the program correctly responds to exit conditions such as the Space key and window close events.
 
-### Test 7: Testing Parse Board
-This unit test is for the parse_board() function, it turns a rendered board image into a boolean array representation of the board.
-    Test code can be found [here](../tests/test_parse_board.py)
-
-### Test 8: Testing Top Blob
-This unit test is for the top_blob() function, it tests to make sure the program is always returning the topmost blob of filled cells on the board. It also tests to make sure that diagonal cells are counted as connected and that a piece resting on the stack merges with it.
-    Test code can be found [here](../tests/test_top_blob.py)
+### Test 7: test_placement
+Tests the core Tetris placement and board-management logic. This includes board parsing, piece placement, line clearing, feature extraction, legal move generation, and the experience replay buffer used to store training data.
