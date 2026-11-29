@@ -132,3 +132,15 @@ Created a test a function (test_controller), that reads the controller inputs to
 Currently the RL Agent has a Deep Q-Network that stores decisions and results into files. Pytorch sends the DQN game data and gives response to actions taken by the DQN. Ale.py houses the code to call the DQN and creates a tetris enviroment. The bot can interact with the game, winning one seems to be rare thus far. The commands for manual controls are interchangable with the bot control.
 
 Currently it does not send out USB commands, and learning is iffy to prove. Decisions are made on a frame-by-frame basis, so this may be hindering learning as it is difficult to connect individual actions like "left" to long-term rewards.
+
+### Test 4: test_afterstate
+Tests the reinforcement-learning components of the project. This includes reward calculations, epsilon-greedy exploration behavior, neural network output, value calculations, and saving/loading learner checkpoints.
+
+### Test 5: test_controller_mode
+Tests controller input and Arduino communication logic without requiring physical hardware. It verifies controller button/axis mappings, action generation, serial command transmission, serial logging, and handling of missing controllers using mocked hardware.
+
+### Test 6: test_main
+Tests basic application and display behavior. This includes verifying that the program correctly responds to exit conditions such as the Space key and window close events.
+
+### Test 7: test_placement
+Tests the core Tetris placement and board-management logic. This includes board parsing, piece placement, line clearing, feature extraction, legal move generation, and the experience replay buffer used to store training data.

@@ -10,7 +10,8 @@ import time
 
 import numpy as np
 import pygame
-from placement import LEFT, NOOP, RIGHT, ExitRequested, candidates, featurize
+
+from software.placement import LEFT, NOOP, RIGHT, ExitRequested, candidates, featurize
 
 FPS = 60  # emulator frames per second to hold the game to (matches a real console)
 

@@ -16,8 +16,10 @@ import numpy as np
 import pygame
 import torch
 import torch.nn.functional as F
-from main import Display
-from placement import (
+from torch import nn
+
+from software.main import Display
+from software.placement import (
     MAX_CANDS,
     N_FEATURES,
     PlacementEnv,
@@ -25,7 +27,6 @@ from placement import (
     candidates,
     featurize,
 )
-from torch import nn
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")  # GPU if present
 CHECKPOINT = Path("tetris_afterstate.pt")  # where progress is saved
